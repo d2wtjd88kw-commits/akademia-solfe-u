@@ -98,14 +98,14 @@ function newEarQuestion(){
  document.getElementById("intervalStageLabel").textContent=stage.title;document.getElementById("intervalStageHint").textContent=stage.hint;
  const next=document.getElementById("intervalNextStage");next.disabled=intervalStage===intervalStages.length-1;next.textContent=intervalStage===0?"Przejdź do kwarty i kwinty":intervalStage===1?"Przejdź do sekst i septym":"Ostatni etap";
  document.getElementById("intervalRange").textContent=earClef==="treble"?"C4 · klucz wiolinowy":"C3 · klucz basowy";document.getElementById("earFeedback").textContent="";
- const baseStep=30,topStep=baseStep+earCorrect.steps,y1=staffY(baseStep),y2=staffY(topStep);
+ const baseStep=earClef==="treble"?28:33,topStep=baseStep+earCorrect.steps,y1=staffY(baseStep),y2=staffY(topStep);
  let lines="";for(let i=0;i<5;i++){let yy=70+i*20;lines+='<line x1="75" y1="'+yy+'" x2="385" y2="'+yy+'" stroke="#64748b" stroke-width="1.5"/>'}
  function ledger(y,cx){let z="";for(let yy=170;yy<=y;yy+=20)z+='<line x1="'+(cx-17)+'" y1="'+yy+'" x2="'+(cx+17)+'" y2="'+yy+'" stroke="#64748b" stroke-width="1.3"/>';return z}
  const glyph=earClef==="treble"?"𝄞":"𝄢",glyphY=earClef==="treble"?153:143;
  const accidental=earCorrect.acc?'<text x="270" y="'+(y2+8)+'" font-size="27" fill="#172554">'+earCorrect.acc+'</text>':"";
  document.getElementById("intervalStaff").innerHTML='<svg viewBox="0 0 440 205" role="img" aria-label="Dwie nuty w kluczu '+(earClef==="treble"?"wiolinowym":"basowym")+'" style="width:100%;max-width:520px;height:auto">'+lines+'<text x="18" y="'+glyphY+'" font-size="82" fill="#263b68">'+glyph+'</text>'+ledger(y1,175)+ledger(y2,295)+'<ellipse cx="175" cy="'+y1+'" rx="10" ry="7" transform="rotate(-18 175 '+y1+')" fill="#172554"/><line x1="184" y1="'+y1+'" x2="184" y2="'+(y1-42)+'" stroke="#172554" stroke-width="2"/>'+accidental+'<ellipse cx="295" cy="'+y2+'" rx="10" ry="7" transform="rotate(-18 295 '+y2+')" fill="#172554"/><line x1="304" y1="'+y2+'" x2="304" y2="'+(y2-42)+'" stroke="#172554" stroke-width="2"/></svg><div class="muted" style="font-size:13px">Odczytaj zapis. Przy interwałach małych obniżona nuta górna ma znak bemola.</div>';
  let opts=[earCorrect.name];while(opts.length<4){let n=stage.items[Math.floor(Math.random()*stage.items.length)].name;if(!opts.includes(n))opts.push(n)}opts.sort(()=>Math.random()-.5);
- document.getElementById("earChoices").innerHTML=opts.map(n=>'<button class="choice" onclick="answerEar(this,\\''+n+'\\')">'+n+'</button>').join("");
+ document.getElementById("earChoices").innerHTML=opts.map(n=>'<button class="choice" onclick="answerEar(this,\''+n+'\')">'+n+'</button>').join("");
 }
 function playEar(){if(!earCorrect)return;playFreq(440*Math.pow(2,(earBaseMidi-69)/12),.65);setTimeout(()=>playFreq(440*Math.pow(2,(earBaseMidi+earCorrect.semitones-69)/12),.8),750)}
 function answerEar(btn,n){document.querySelectorAll("#earChoices button").forEach(b=>b.disabled=true);if(n===earCorrect.name){btn.classList.add("correct");document.getElementById("earFeedback").textContent="Poprawnie! To "+earCorrect.name+". +5 punktów";state.points+=5}else{btn.classList.add("wrong");document.getElementById("earFeedback").textContent="Poprawna odpowiedź: "+earCorrect.name+". Odtwórz interwał ponownie i porównaj."}save()}
