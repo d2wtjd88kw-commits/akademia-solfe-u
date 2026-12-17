@@ -127,16 +127,6 @@ function answerEar(btn,n){document.querySelectorAll("#earChoices button").forEac
 function buildPiano(){let names=["C4","D4","E4","F4","G4","A4","H4","C5"];document.getElementById("keyboard").innerHTML=names.map(n=>'<button class="key" aria-label="'+n+'" onclick="playFreq(freq[\''+n+'\']);document.getElementById(\'pianoLabel\').textContent=\'Zagrano: '+n+'\'"></button>').join("")}
 let rhythmTimer=null,beatCount=0;function startRhythm(){stopRhythm();let m=document.getElementById("meter").value;let total=m==="6/8"?6:parseInt(m);document.getElementById("beatTotal").textContent=total;let tempo=Math.max(40,Math.min(200,Number(document.getElementById("tempo").value)||80));beatCount=0;function tick(){beatCount=beatCount%total+1;document.getElementById("beat").textContent=beatCount;playFreq(beatCount===1?880:beatCount===4&&m==="6/8"?660:520,.12);document.getElementById("rhythmStatus").textContent="Puls: "+beatCount+" / "+total+" · "+tempo+" BPM"}tick();rhythmTimer=setInterval(tick,60000/tempo)}function stopRhythm(){if(rhythmTimer){clearInterval(rhythmTimer);rhythmTimer=null}document.getElementById("rhythmStatus").textContent="Puls zatrzymany."}
 
-// Moduł repertuaru — odtwarzacz testowy do sprawdzenia dźwięku i sterowania.
-let songOscillators=[];
-const songTestNotes={s:659.25,a:523.25,t:392.00,b:196.00};
-function songStop(){songOscillators.forEach(o=>{try{o.stop()}catch(e){}});songOscillators=[];document.getElementById("songStatus").textContent="Odtwarzanie zatrzymane."}
-function songTestVoice(v){songStop();playFreq(songTestNotes[v],.7);document.getElementById("songStatus").textContent="Test brzmienia: "+({s:"sopran",a:"alt",t:"tenor",b:"bas"}[v])+". To dźwięk kontrolny odtwarzacza, nie transkrypcja utworu."}
-document.getElementById("songTempo").addEventListener("input",e=>document.getElementById("songTempoVal").textContent=e.target.value);
-document.getElementById("songPlay").addEventListener("click",()=>{const v=document.getElementById("songVoice").value;if(v==="all"){["b","t","a","s"].forEach((x,i)=>setTimeout(()=>playFreq(songTestNotes[x],.9),i*180));document.getElementById("songStatus").textContent="Test czterech rejestrów. To próbka techniczna, nie wykonanie partytury."}else songTestVoice(v)});
-document.getElementById("songStop").addEventListener("click",songStop);
-
-
 // Interaktywne pianino i zapis własnej melodii w module repertuaru.
 const songMelody=[];
 const songKeys=[{n:"C4",m:60,f:261.63,w:0},{n:"C#4",m:61,f:277.18,b:0},{n:"D4",m:62,f:293.66,w:1},{n:"D#4",m:63,f:311.13,b:1},{n:"E4",m:64,f:329.63,w:2},{n:"F4",m:65,f:349.23,w:3},{n:"F#4",m:66,f:369.99,b:3},{n:"G4",m:67,f:392,w:4},{n:"G#4",m:68,f:415.30,b:4},{n:"A4",m:69,f:440,w:5},{n:"A#4",m:70,f:466.16,b:5},{n:"H4",m:71,f:493.88,w:6},{n:"C5",m:72,f:523.25,w:7}];
