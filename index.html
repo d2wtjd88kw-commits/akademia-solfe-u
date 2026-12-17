@@ -98,5 +98,6 @@ function songTestVoice(v){songStop();playFreq(songTestNotes[v],.7);document.getE
 document.getElementById("songTempo").addEventListener("input",e=>document.getElementById("songTempoVal").textContent=e.target.value);
 document.getElementById("songPlay").addEventListener("click",()=>{const v=document.getElementById("songVoice").value;if(v==="all"){["b","t","a","s"].forEach((x,i)=>setTimeout(()=>playFreq(songTestNotes[x],.9),i*180));document.getElementById("songStatus").textContent="Test czterech rejestrów. To próbka techniczna, nie wykonanie partytury."}else songTestVoice(v)});
 document.getElementById("songStop").addEventListener("click",songStop);
-\ndrawStaff();newNoteQuestion();newEarQuestion();buildPiano();renderCourses();updateStats();
+
+drawStaff();newNoteQuestion();newEarQuestion();buildPiano();renderCourses();updateStats();
 </script></body></html>
