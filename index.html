@@ -56,7 +56,7 @@ button,select,input{font:inherit}button{cursor:pointer}.primary{background:var(-
 <div class="panel" style="margin-top:16px">
 <div class="sectionhead" style="margin-top:0"><div><h2 style="font-size:22px">Nadchodzące próby</h2><p class="muted" style="margin:0">Wybierz swoją odpowiedź przy każdym terminie.</p></div></div>
 <div id="rehearsalList" class="lessonlist" aria-live="polite"></div>
-<p class="muted" style="font-size:12px;margin:16px 0 0">Twoje odpowiedzi zapisują się lokalnie w tej przeglądarce na tym urządzeniu. Nie są wysyłane organizatorowi ani synchronizowane z innymi osobami.</p>
+<p class="muted" style="font-size:12px;margin:16px 0 0">Wpisy są wspólne dla wszystkich odwiedzających. Lista jest publiczna i niezabezpieczona: każdy może dodać wpis, także podszyć się pod inną osobę lub zmienić dane. Podawaj wyłącznie imię, nazwisko i deklarację obecności — bez danych kontaktowych.</p><p class="muted" id="rehearsalSyncStatus" aria-live="polite">Łączenie ze wspólną listą…</p>
 </div></section>
 <section class="view" id="progress"><div class="eyebrow">Twoje wyniki</div><h1>Postępy w nauce</h1><div class="progress-summary"><div class="panel progress-kpi"><div class="kpi-mark">✦ WYNIK</div><h2 id="pPoints">0</h2><p class="muted">Punkty zdobyte za ćwiczenia i lekcje.</p></div><div class="panel progress-kpi"><div class="kpi-mark">✓ NAUKA</div><h2 id="pDone">0</h2><p class="muted">Zaliczone jednostki programu.</p></div><div class="panel progress-kpi"><div class="kpi-mark">◷ REALIZACJA</div><h2 id="pPercent">0%</h2><p class="muted">Udział ukończonych lekcji.</p><div class="progress"><span id="progressBar"></span></div></div></div><div class="panel" style="margin-top:15px"><h3>Ukończone lekcje</h3><div id="completedList" class="lessonlist"></div><p class="muted">Dane zapisywane są lokalnie w tej przeglądarce na tym urządzeniu. Nie są jeszcze synchronizowane między urządzeniami ani kontami.</p><button class="secondary" onclick="resetProgress()">Wyzeruj postępy</button></div></section>
 </main><footer>Akademia Solfeżu · Autorski program edukacyjny · Wersja 2.0</footer>
@@ -88,17 +88,51 @@ function upcomingRehearsals(count=8){
  }
  return out;
 }
-function renderRehearsals(){
+const REHEARSAL_API="https://mantledb.sh/v2/akademia-solfezu-proby";
+function escapeRehearsalText(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+async function loadSharedRehearsalEntries(){
+ const response=await fetch(REHEARSAL_API+"/../list/akademia-solfezu-proby",{cache:"no-store"});
+ if(!response.ok)throw new Error("Nie udało się pobrać listy ("+response.status+").");
+ const data=await response.json();const paths=(data.entries||[]).map(x=>x.path).filter(p=>p.startsWith("attendance/"));
+ const results=await Promise.all(paths.map(async path=>{try{const res=await fetch(REHEARSAL_API+"/"+path,{cache:"no-store"});if(!res.ok)return null;return await res.json()}catch(e){return null}}));
+ return results.filter(Boolean);
+}
+async function renderRehearsals(){
  const el=document.getElementById("rehearsalList");if(!el)return;
- let saved={};try{saved=JSON.parse(localStorage.getItem("akademiaSolfezuRehearsals")||"{}")}catch(e){}
  const dates=upcomingRehearsals();
  if(!dates.length){el.innerHTML='<div class="empty">Brak zaplanowanych terminów.</div>';return}
- el.innerHTML=dates.map(r=>'<div class="lesson"><div style="min-width:0;flex:1"><b>'+r.day+', '+new Intl.DateTimeFormat("pl-PL",{day:"numeric",month:"long",year:"numeric"}).format(r.when)+'</b><small>Godzina '+r.time+'</small></div><label style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span class="muted" style="font-size:13px">Obecność</span><select class="field" style="min-width:145px" aria-label="Obecność: '+r.day+' '+r.time+'" onchange="saveRehearsalResponse(\''+r.key+'\',this.value)"><option value="">Wybierz…</option>'+rehearsalChoices.map(o=>'<option value="'+o[0]+'" '+(saved[r.key]===o[0]?'selected':'')+'>'+o[1]+'</option>').join("")+'</select></label></div>').join("");
+ el.innerHTML=dates.map(r=>'<div class="panel rehearsal-date" style="padding:16px"><div><b>'+r.day+', '+new Intl.DateTimeFormat("pl-PL",{day:"numeric",month:"long",year:"numeric"}).format(r.when)+'</b><small class="muted" style="display:block">Godzina '+r.time+'</small></div><div class="two" style="margin-top:12px"><label>Imię i nazwisko<br><input class="field" id="rehearsalName-'+r.key+'" maxlength="80" autocomplete="name" placeholder="Imię i nazwisko" style="width:100%"></label><label>Deklaracja<br><select class="field" id="rehearsalChoice-'+r.key+'" style="width:100%"><option value="yes">Będę</option><option value="no">Nie będę</option><option value="maybe">Jeszcze nie wiem</option></select></label></div><button class="primary" style="margin-top:10px" onclick="submitRehearsalEntry(\''+r.key+'\')">Dodaj wpis</button><div id="rehearsalEntries-'+r.key+'" class="lessonlist" style="margin-top:12px"><small class="muted">Pobieranie listy…</small></div></div>').join("");
+ await refreshSharedRehearsals();
 }
-function saveRehearsalResponse(key,value){
- let saved={};try{saved=JSON.parse(localStorage.getItem("akademiaSolfezuRehearsals")||"{}")}catch(e){}
- if(value)saved[key]=value;else delete saved[key];
- localStorage.setItem("akademiaSolfezuRehearsals",JSON.stringify(saved));
+async function refreshSharedRehearsals(){
+ const status=document.getElementById("rehearsalSyncStatus");
+ try{
+  const entries=await loadSharedRehearsalEntries();
+  const dates=upcomingRehearsals();
+  dates.forEach(r=>{
+   const target=document.getElementById("rehearsalEntries-"+r.key);if(!target)return;
+   const rows=entries.filter(x=>x.date===r.key).sort((a,b)=>String(a.createdAt||"").localeCompare(String(b.createdAt||"")));
+   target.innerHTML=rows.length?rows.map(x=>'<div class="lesson" style="padding:9px 11px"><b>'+escapeRehearsalText(x.name)+'</b><span class="tag">'+escapeRehearsalText(({yes:"Będę",no:"Nie będę",maybe:"Jeszcze nie wiem"})[x.response]||"Brak deklaracji")+'</span></div>').join(""):'<small class="muted">Nikt jeszcze się nie wpisał.</small>';
+  });
+  if(status)status.textContent="Lista wspólna — dane pobrane z MantleDB.";
+ }catch(e){if(status)status.textContent="Nie udało się pobrać wspólnej listy. Sprawdź połączenie i odśwież stronę.";console.error(e)}
+}
+async function submitRehearsalEntry(key){
+ const nameEl=document.getElementById("rehearsalName-"+key),choiceEl=document.getElementById("rehearsalChoice-"+key);
+ const name=(nameEl?.value||"").trim(),response=choiceEl?.value;
+ if(name.length<3||!name.includes(" ")){alert("Wpisz imię i nazwisko.");return}
+ const id=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2);
+ const record={name:name.slice(0,80),response,date:key,createdAt:new Date().toISOString()};
+ const button=event?.currentTarget;
+ if(button){button.disabled=true;button.textContent="Zapisywanie…"}
+ try{
+  const res=await fetch(REHEARSAL_API+"/attendance/"+key+"/"+id,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(record)});
+  if(!res.ok)throw new Error("Błąd zapisu ("+res.status+").");
+  if(nameEl)nameEl.value="";
+  await refreshSharedRehearsals();
+  if(button)button.textContent="Dodaj wpis";
+ }catch(e){alert("Nie udało się zapisać wpisu. Spróbuj ponownie.");if(button)button.textContent="Dodaj wpis";console.error(e)}
+ finally{if(button)button.disabled=false}
 }
 function showView(id){document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));document.getElementById(id).classList.add("active");document.querySelectorAll(".navbtn").forEach(b=>b.classList.toggle("active",b.dataset.view===id));try{localStorage.setItem("akademiaSolfezuActiveView",id)}catch(e){}window.scrollTo(0,0)}
 document.querySelectorAll(".navbtn").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
