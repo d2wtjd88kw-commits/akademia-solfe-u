@@ -91,7 +91,7 @@ function upcomingRehearsals(count=8){
 const REHEARSAL_API="https://mantledb.sh/v2/akademia-solfezu-proby";
 function escapeRehearsalText(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 async function loadSharedRehearsalEntries(){
- const response=await fetch(REHEARSAL_API+"/../list/akademia-solfezu-proby",{cache:"no-store"});
+ const response=await fetch("https://mantledb.sh/v2/list/akademia-solfezu-proby",{cache:"no-store"});
  if(!response.ok)throw new Error("Nie udało się pobrać listy ("+response.status+").");
  const data=await response.json();const paths=(data.entries||[]).map(x=>x.path).filter(p=>p.startsWith("attendance/"));
  const results=await Promise.all(paths.map(async path=>{try{const res=await fetch(REHEARSAL_API+"/"+path,{cache:"no-store"});if(!res.ok)return null;return await res.json()}catch(e){return null}}));
@@ -117,13 +117,12 @@ async function refreshSharedRehearsals(){
   if(status)status.textContent="Lista wspólna — dane pobrane z MantleDB.";
  }catch(e){if(status)status.textContent="Nie udało się pobrać wspólnej listy. Sprawdź połączenie i odśwież stronę.";console.error(e)}
 }
-async function submitRehearsalEntry(key){
+async function submitRehearsalEntry(key,button){
  const nameEl=document.getElementById("rehearsalName-"+key),choiceEl=document.getElementById("rehearsalChoice-"+key);
  const name=(nameEl?.value||"").trim(),response=choiceEl?.value;
  if(name.length<3||!name.includes(" ")){alert("Wpisz imię i nazwisko.");return}
  const id=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2);
  const record={name:name.slice(0,80),response,date:key,createdAt:new Date().toISOString()};
- const button=event?.currentTarget;
  if(button){button.disabled=true;button.textContent="Zapisywanie…"}
  try{
   const res=await fetch(REHEARSAL_API+"/attendance/"+key+"/"+id,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(record)});
