@@ -27,7 +27,7 @@ button,select,input{font:inherit}button{cursor:pointer}.primary{background:var(-
 <div class="sectionhead"><div><div class="eyebrow">Następny krok</div><h2>Do wykonania</h2></div></div><div class="lessonlist" id="nextLessons"></div></section>
 <section class="view" id="curriculum"><div class="eyebrow">Program kształcenia</div><h1>Kompletny kurs solfeżu</h1><p class="lead muted">Program jest autorskim planem dydaktycznym inspirowanym stopniowaniem zagadnień spotykanym w nauczaniu solfeżu. Nie jest odwzorowaniem ćwiczeń ani spisu treści podręczników.</p><div id="allCourses"></div></section>
 <section class="view" id="lesson"><div class="lessonbody"><button class="secondary" onclick="showView('curriculum')">← Wróć do teorii</button><div class="panel"><div class="eyebrow" id="lessonLevel">LEKCJA</div><h1 id="lessonTitle"></h1><p class="muted" id="lessonIntro"></p><div id="lessonContent"></div><div style="margin-top:22px"><button class="primary" onclick="showView('lessonQuiz')">Przejdź do sprawdzenia →</button></div></div></div></section>
-<section class="view" id="lessonQuiz"><div class="lessonbody"><button class="secondary" onclick="showView('lesson')">← Wróć do materiału</button><div class="panel"><div class="eyebrow" id="lessonQuizLevel">SPRAWDZENIE WIEDZY</div><h1 id="lessonQuizTitle"></h1><p class="muted">Sprawdź, czy rozumiesz zagadnienie z tej lekcji.</p><h3 id="lessonQuestionPrompt" style="margin-top:22px"></h3><div class="choices" id="lessonChoices"></div><div class="feedback" id="lessonFeedback" aria-live="polite"></div><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="secondary" id="retryLessonQuiz" style="display:none" onclick="setupLessonQuiz(currentLesson)">Spróbuj ponownie</button><button class="primary" id="finishLesson" disabled onclick="finishLesson(currentLesson)">Zaliczyć lekcję</button></div></div></div></section>
+<section class="view" id="lessonQuiz"><div class="lessonbody"><button class="secondary" onclick="showView('lesson')">← Wróć do materiału</button><div class="panel"><div class="eyebrow" id="lessonQuizLevel">SPRAWDZENIE WIEDZY</div><h1 id="lessonQuizTitle"></h1><p class="muted">Sprawdź, czy rozumiesz zagadnienie z tej lekcji.</p><div class="muted" id="lessonQuestionCount" style="margin-top:20px"></div><h3 id="lessonQuestionPrompt" style="margin-top:8px"></h3><div class="choices" id="lessonChoices"></div><div class="feedback" id="lessonFeedback" aria-live="polite"></div><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="secondary" id="retryLessonQuiz" style="display:none" onclick="renderLessonQuizQuestion()">Spróbuj ponownie</button><button class="primary" id="nextLessonQuestion" style="display:none" onclick="nextLessonQuestion()">Następne pytanie →</button><button class="primary" id="finishLesson" disabled onclick="finishLesson(currentLesson)">Zaliczyć lekcję</button></div></div></div></section>
 <section class="view" id="notes"><div class="eyebrow">Moduł praktyczny</div><h1>Czytanie nut</h1><p class="muted">Rozpoznaj wysokość dźwięku w kluczu wiolinowym. W kolejnych etapach kursu rozszerzymy ćwiczenia o klucz basowy i nuty poza pięciolinią.</p><div class="panel" style="max-width:760px"><div class="eyebrow">Ćwiczenie rozpoznawania</div><svg class="staff" viewBox="0 0 520 180" aria-label="Pięciolinia z nutą"><text x="20" y="115" style="font-size:82px">𝄞</text><g id="staffLines"></g><ellipse id="quizNote" class="note" cx="265" cy="90" rx="10" ry="7" transform="rotate(-18 265 90)"/><text id="accidental" x="235" y="95" style="font-size:23px"></text></svg><p id="notePrompt" style="text-align:center;font-weight:700">Jaka to nuta?</p><div class="choices" id="noteChoices"></div><div class="feedback" id="noteFeedback" aria-live="polite"></div><div style="text-align:center"><button class="secondary" onclick="newNoteQuestion()">Następne pytanie</button></div></div></section>
 <section class="view" id="rhythm"><div class="eyebrow">Moduł praktyczny</div><h1>Rytm i metrum</h1><p class="muted">Utrwalaj puls, podział wartości i akcenty metryczne. Klikaj kolejne uderzenia w równym tempie.</p><div class="panel" style="max-width:760px"><div class="two"><label>Tempo (uderzeń/min)<br><input class="field" id="tempo" type="number" min="40" max="200" value="80"></label><label>Metrum<br><select class="field" id="meter"><option>2/4</option><option selected>3/4</option><option>4/4</option><option>6/8</option></select></label></div><div style="display:flex;gap:10px;align-items:center;justify-content:center;margin:22px 0"><div id="beat" style="font:60px Georgia;color:#3459a8">1</div><div class="muted">/ <span id="beatTotal">3</span></div></div><div style="text-align:center"><button class="primary" id="rhythmStart" onclick="startRhythm()">Uruchom puls</button> <button class="secondary" onclick="stopRhythm()">Zatrzymaj</button></div><p class="muted" style="text-align:center" id="rhythmStatus">Słuchaj i licz: raz, dwa, trzy…</p></div><div class="panel" style="max-width:760px;margin-top:15px"><h3>Wartości rytmiczne — zobacz zapis nutowy</h3><div class="rhythm-note-grid">
 <div class="rhythm-note-card"><div class="rhythm-art"><svg viewBox="0 0 160 92" role="img" aria-label="Cała nuta"><g class="staff-lines"><path d="M12 18H148 M12 30H148 M12 42H148 M12 54H148 M12 66H148"/></g><ellipse class="note-open" cx="80" cy="42" rx="17" ry="11" transform="rotate(-18 80 42)"/></svg></div><b>Cała nuta</b><p class="muted">4 uderzenia</p></div>
@@ -120,38 +120,73 @@ l17:"<h3>Dyktando rytmiczne</h3><p>Podziel zapis na takty. Rozpoznaj puls, akcen
 l18:"<h3>Wielogłosowość</h3><p>Utrzymuj niezależność głosów. Ćwicz każdy głos osobno, a następnie łącz je, zachowując własny rytm i słuchając współbrzmienia.</p>",
 l19:"<h3>Analiza muzyczna</h3><p>Łącz analizę rytmu, melodii, harmonii i formy. Rozpoznawaj frazy, kadencje, powtórzenia i kontrasty, a następnie uzasadnij interpretację zapisem.</p>"
 };return (materials[id]||"<p>Zapoznaj się z zagadnieniem i wykonaj ćwiczenie kontrolne.</p>")+(lessonExtensions[id]||"");}
-function lessonQuestion(id){const q={l1:["Który element zapisu określa wysokość dźwięków przypisanych liniom?","Klucz","Tempo","Pauza"],l2:["Ile liter obejmuje podstawowy alfabet muzyczny?","Siedem","Pięć","Dwanaście"],l3:["Co jest regularnym punktem odniesienia dla rytmu?","Puls","Barwa","Dynamika"],l4:["Która nuta znajduje się na drugiej linii od dołu w kluczu wiolinowym?","G4","E4","B4"],l5:["Ile ćwierćnut trwa cała nuta?","Cztery","Dwie","Jedna"],l6:["Ile ćwierćnut mieści się zwykle w takcie 3/4?","Trzy","Dwie","Cztery"],l7:["Gdzie w gamie C-dur występują półtony?","III–IV i VII–I","I–II i V–VI","II–III i IV–V"],l8:["Gdzie zapisuje się znaki przykluczowe?","Na początku pięciolinii","Na końcu utworu","Nad każdym taktem"],l9:["Co robi kasownik?","Odwołuje wcześniejszą alterację","Podwyższa o cały ton","Wydłuża nutę"],l10:["Czym jest interwał?","Odległością między dźwiękami","Rodzajem taktu","Oznaczeniem tempa"],l11:["Co warto rozpoznać przed śpiewaniem melodii?","Tonację i metrum","Tylko ostatnią nutę","Wyłącznie dynamikę"],l12:["Która nuta leży na czwartej linii od dołu w kluczu basowym?","F3","G2","A3"],l13:["Czym charakteryzuje się synkopa?","Przesunięciem akcentu","Stałym przyspieszeniem","Zmianą tonacji"],l14:["Z ilu dźwięków składa się trójdźwięk?","Z trzech","Z dwóch","Z czterech"],l15:["Co pomaga w czytaniu a vista?","Wstępne skanowanie zapisu","Zatrzymywanie pulsu","Ignorowanie metrum"],l16:["Co warto ustalić najpierw w dyktandzie melodycznym?","Puls i kontur melodii","Wyłącznie ostatnią nutę","Głośność nagrania"],l17:["Co należy kontrolować w dyktandzie rytmicznym?","Sumę wartości w takcie","Kolor nut","Rejestr instrumentu"],l18:["Co oznacza niezależność głosów?","Utrzymanie własnego przebiegu każdego głosu","Śpiewanie wszystkich głosów identycznie","Rezygnację z pulsu"],l19:["Co obejmuje analiza muzyczna?","Rytm, melodię, harmonię i formę","Tylko tempo","Wyłącznie wysokość dźwięków"]};return q[id]||["Czy rozumiesz główne pojęcie lekcji?","Tak","Nie","Nie wiem"]}
+const lessonQuestionBank={
+l1:[["Który element zapisu określa wysokość przypisaną liniom?","Klucz","Tempo","Pauza"],["Które dwa podstawowe parametry zapisuje notacja nutowa?","Wysokość i czas trwania","Barwę i głośność","Tempo i artykulację"],["Co porządkuje zapis na takty?","Kreski taktowe","Łuki frazowe","Znaki chromatyczne"]],
+l2:[["Ile liter obejmuje podstawowy alfabet muzyczny?","Siedem","Pięć","Dwanaście"],["Która nazwa oznacza obniżone H w polskim nazewnictwie?","B","C","A"],["Co oznacza powrót alfabetu po dźwięku H?","Kolejna oktawa i ponowne C","Koniec skali dźwięków","Zmianę klucza"]],
+l3:[["Co jest regularnym punktem odniesienia dla rytmu?","Puls","Barwa","Dynamika"],["Co określa tempo?","Szybkość pulsu","Liczbę nut w gamie","Wysokość pierwszej nuty"],["Po co dzieli się muzykę na takty?","Aby grupować pulsy i akcenty","Aby zmieniać klucz","Aby usuwać pauzy"]],
+l4:[["Która nuta leży na drugiej linii od dołu w kluczu wiolinowym?","G4","E4","H4"],["Jakie nuty leżą w polach klucza wiolinowego od dołu?","F–A–C–E","E–G–H–D","G–H–D–F"],["Do czego służą linie dodane?","Do zapisu nut poza pięciolinią","Do oznaczania tempa","Do przedłużania nut"]],
+l5:[["Ile ćwierćnut trwa cała nuta?","Cztery","Dwie","Jedna"],["Co robi kropka po nucie?","Dodaje połowę jej wartości","Podwaja jej wartość","Odejmuje połowę wartości"],["Co oznacza łuk łączący dwie nuty tej samej wysokości?","Sumuje ich czas trwania","Nakazuje powtórzyć dźwięk","Oznacza zmianę tonacji"]],
+l6:[["Ile ćwierćnut mieści się zwykle w takcie 3/4?","Trzy","Dwie","Cztery"],["Co oznacza górna liczba w metrum?","Liczbę jednostek w takcie","Tempo w BPM","Liczbę linii pięciolinii"],["Jak zwykle odczuwamy 6/8?","Dwa główne pulsy po trzy ósemki","Sześć równorzędnych mocnych akcentów","Trzy pulsy po dwie ćwierćnuty"]],
+l7:[["Gdzie w gamie C-dur występują półtony?","III–IV i VII–I","I–II i V–VI","II–III i IV–V"],["Jaki jest układ odległości gamy durowej?","Cały–cały–pół–cały–cały–cały–pół","Cały–pół–cały–cały–pół–cały–cały","Pół–cały–cały–pół–cały–cały–cały"],["Który stopień jest toniką?","I","IV","V"]],
+l8:[["Gdzie zapisuje się znaki przykluczowe?","Na początku pięciolinii","Na końcu utworu","Nad każdym taktem"],["Co łączy tonację durową z jej molową równoległą?","Ten sam zestaw znaków przykluczowych","Tę samą tonikę","Tę samą dominantę"],["Który znak występuje jako pierwszy w kolejności krzyżyków?","Fis","Cis","Gis"]],
+l9:[["Co robi kasownik?","Odwołuje wcześniejszą alterację","Podwyższa o cały ton","Wydłuża nutę"],["Jak długo zwykle działa znak przygodny?","Do końca taktu na tej samej wysokości zapisu","Przez cały utwór","Tylko na jedną ósemkę"],["Który znak obniża dźwięk o półton?","Bemol","Krzyżyk","Kasownik"]],
+l10:[["Czym jest interwał?","Odległością między dźwiękami","Rodzajem taktu","Oznaczeniem tempa"],["Jak ustala się liczbę interwału?","Licząc nazwy nut łącznie z początkiem i końcem","Licząc tylko czarne klawisze","Mierząc czas trwania"],["Które interwały należą do grupy czystych?","Pryma, kwarta, kwinta, oktawa","Sekunda, tercja, seksta, septyma","Tylko tercja i seksta"]],
+l11:[["Co warto rozpoznać przed śpiewaniem melodii?","Tonację i metrum","Tylko ostatnią nutę","Wyłącznie dynamikę"],["Czym jest motyw?","Krótka rozpoznawalna komórka muzyczna","Cały utwór symfoniczny","Oznaczenie tempa"],["Co często wyznacza koniec frazy?","Kadencja lub miejsce oddechu","Zmiana instrumentu","Początek pięciolinii"]],
+l12:[["Która nuta leży na czwartej linii od dołu w kluczu basowym?","F3","G2","A3"],["Jaką nutę wskazuje klucz basowy na czwartej linii?","F","C","A"],["Co jest najważniejsze przy przełączaniu kluczy?","Zmienia się przypisanie wysokości do linii","Zmienia się alfabet nut","Zmienia się wartość rytmiczna"]],
+l13:[["Czym charakteryzuje się synkopa?","Przesunięciem akcentu na słabszą część pulsu","Stałym przyspieszeniem","Zmianą tonacji"],["Co to jest przedtakt?","Niepełny takt na początku utworu","Ostatnia nuta melodii","Takt bez metrum"],["Na ile równych części dzieli się czas dwóch zwykłych ósemek w trioli?","Na trzy","Na dwie","Na cztery"]],
+l14:[["Z ilu dźwięków składa się trójdźwięk?","Z trzech","Z dwóch","Z czterech"],["Jaki układ interwałów tworzy trójdźwięk zmniejszony?","Dwie tercje małe","Dwie tercje wielkie","Tercja wielka i kwinta czysta"],["Co zmienia przewrót trójdźwięku?","Dźwięk znajdujący się w basie","Zestaw składników akordu","Tonację utworu"]],
+l15:[["Co pomaga w czytaniu a vista?","Wstępne skanowanie zapisu","Zatrzymywanie pulsu","Ignorowanie metrum"],["Co warto zrobić przed rozpoczęciem czytania?","Sprawdzić klucz, tonację, metrum i tempo","Przeczytać tylko ostatni takt","Zmienić wszystkie wartości nut"],["Co zrobić po pomyłce podczas czytania a vista?","Utrzymać puls i wrócić w kolejnym punkcie","Zatrzymać utwór na długo","Pominąć cały następny takt"]],
+l16:[["Co warto ustalić najpierw w dyktandzie melodycznym?","Puls i kontur melodii","Wyłącznie ostatnią nutę","Głośność nagrania"],["Co pomaga zapamiętać przebieg melodii?","Podział na motywy i frazy","Liczenie linii pięciolinii","Ignorowanie rytmu"],["Co powinno się sprawdzić po zapisaniu dyktanda?","Zgodność rytmu, liczby nut i kierunku melodii","Wyłącznie kolor zapisu","Liczbę pauz w całym utworze"]],
+l17:[["Co należy kontrolować w dyktandzie rytmicznym?","Sumę wartości w takcie","Kolor nut","Rejestr instrumentu"],["Od czego rozpocząć zapis rytmu ze słuchu?","Od pulsu i metrum","Od nazwy tonacji","Od dynamiki"],["Co pomaga rozpoznać rytm złożony?","Grupowanie na trzy podjednostki pulsu","Wyłącznie liczenie do dwóch","Pomijanie akcentów"]],
+l18:[["Co oznacza niezależność głosów?","Utrzymanie własnego przebiegu każdego głosu","Śpiewanie wszystkich głosów identycznie","Rezygnację z pulsu"],["Ile głosów wokalnych oznacza skrót SATB?","Cztery","Trzy","Pięć"],["Dlaczego warto ćwiczyć głos osobno?","Aby utrwalić własną linię i rytm","Aby zmienić tonację","Aby pominąć harmonię"]],
+l19:[["Co obejmuje analiza muzyczna?","Rytm, melodię, harmonię i formę","Tylko tempo","Wyłącznie wysokość dźwięków"],["Co może być motywem formalnym?","Powracająca lub przekształcana myśl muzyczna","Zawsze pojedyncza pauza","Wyłącznie znak przykluczowy"],["Po co analizować frazy i kadencje?","Aby rozumieć podział i kierunek muzycznej wypowiedzi","Aby zmienić instrumentację","Aby obliczyć częstotliwość"]],
+l20:[["Który stopień jest podwyższany w molowej harmonicznej?","VII","II","IV"],["Co zwykle podwyższa się w molowej melodycznej w ruchu w górę?","VI i VII stopień","I i II stopień","III i IV stopień"],["Gdzie w molowej naturalnej występują półtony?","II–III i V–VI","I–II i IV–V","III–IV i VII–I"]],
+l21:[["Ile różnych stopni ma typowa pentatonika?","Pięć","Siedem","Dwanaście"],["Jaki interwał jest charakterystyczny dla lidyjskiej względem durowej?","Podwyższona kwarta","Obniżona sekunda","Obniżona septyma"],["Jak zbudowana jest skala całotonowa?","Z samych całych tonów","Z samych półtonów","Z naprzemiennych tercji"]],
+l22:[["Co znajduje się w basie trójdźwięku w pierwszym przewrocie?","Tercja","Pryma","Kwinta"],["Co znajduje się w basie trójdźwięku w drugim przewrocie?","Kwinta","Tercja","Septyma"],["Czy przewrót zmienia składniki akordu?","Nie, zmienia tylko ich układ i bas","Tak, zawsze dodaje nowy dźwięk","Tak, zamienia akord durowy w molowy"]],
+l23:[["Ile dźwięków zawiera akord septymowy?","Cztery","Trzy","Pięć"],["Z jakich interwałów składa się akord dominantowy septymowy od prymy?","Tercja wielka, kwinta czysta i septyma mała","Trzy tercje wielkie","Tercja mała, kwinta zmniejszona i septyma wielka"],["Ile przewrotów ma akord septymowy?","Trzy","Dwa","Cztery"]],
+l24:[["Który stopień pełni funkcję toniki?","I","IV","V"],["Który stopień jest dominantą?","V","II","VI"],["Jaką funkcję ma akord IV stopnia?","Subdominantową","Dominantową","Tonizującą"]],
+l25:[["Jaka jest typowa kadencja autentyczna?","V–I","IV–I","I–V"],["Na którym stopniu kończy się półkadencja?","V","I","IV"],["Czym jest dźwięk przejściowy?","Dźwiękiem łączącym dwa składniki melodii krokowo","Składnikiem zawsze obecnym w akordzie","Dźwiękiem basowym toniki"]],
+l26:[["Jaki schemat ma forma trzyczęściowa?","ABA","AB","ABC bez powrotu"],["Co wraca w rondzie?","Refren","Wyłącznie bas","Zawsze ta sama kadencja"],["Jakie są podstawowe części formy sonatowej?","Ekspozycja, przetworzenie, repryza","Zwrotka, refren, mostek","Temat, wariacja, coda"]]
+};
+function lessonQuestion(id){return lessonQuestionBank[id]||[["Czy rozumiesz główne pojęcie lekcji?","Tak","Nie","Nie wiem"]];}
+
 function setupLessonQuiz(id){
  const lesson=lessons[id];if(!lesson)return;
- const q=lessonQuestion(id);
+ currentQuizQuestions=lessonQuestion(id);currentQuizIndex=0;currentQuizAwarded=[];
  document.getElementById("lessonQuizLevel").textContent="POZIOM "+lesson.level+" · "+lesson.course;
  document.getElementById("lessonQuizTitle").textContent=lesson.title;
+ renderLessonQuizQuestion();
+}
+function renderLessonQuizQuestion(){
+ const q=currentQuizQuestions[currentQuizIndex];if(!q)return;
+ document.getElementById("lessonQuestionCount").textContent="Pytanie "+(currentQuizIndex+1)+" z "+currentQuizQuestions.length;
  document.getElementById("lessonQuestionPrompt").textContent=q[0];
  document.getElementById("lessonFeedback").textContent="";
  document.getElementById("finishLesson").disabled=true;
  document.getElementById("retryLessonQuiz").style.display="none";
- const opts=[q[1],q[2],q[3]].sort(()=>Math.random()-.5);
- const choices=document.getElementById("lessonChoices");
- choices.innerHTML="";
- opts.forEach(o=>{
-  const button=document.createElement("button");
-  button.type="button";
-  button.className="choice";
-  button.textContent=o;
-  button.addEventListener("click",()=>lessonAnswer(button,o,q[1]));
-  choices.appendChild(button);
+ document.getElementById("nextLessonQuestion").style.display="none";
+ const choices=document.getElementById("lessonChoices");choices.innerHTML="";
+ [q[1],q[2],q[3]].sort(()=>Math.random()-.5).forEach(option=>{
+  const button=document.createElement("button");button.type="button";button.className="choice";button.textContent=option;
+  button.addEventListener("click",()=>lessonAnswer(button,option,q[1]));choices.appendChild(button);
  });
 }
+function nextLessonQuestion(){if(currentQuizIndex<currentQuizQuestions.length-1){currentQuizIndex++;renderLessonQuizQuestion()}}
+
 let currentLesson="";
-let currentQuizAwarded=false;
+let currentQuizQuestions=[];
+let currentQuizIndex=0;
+let currentQuizAwarded=[];
 function lessonAnswer(btn,a,correct){
  document.querySelectorAll("#lessonChoices button").forEach(b=>b.disabled=true);
- const ok=a===correct;
- btn.classList.add(ok?"correct":"wrong");
- document.getElementById("lessonFeedback").textContent=ok?"Dobrze. Rozumiesz kluczowe zagadnienie.":"To nie ta odpowiedź. Spróbuj ponownie albo wróć do materiału.";
- document.getElementById("finishLesson").disabled=!ok;
+ const ok=a===correct;btn.classList.add(ok?"correct":"wrong");
+ document.getElementById("lessonFeedback").textContent=ok?"Poprawnie. Dobrze rozumiesz to zagadnienie.":"To nie ta odpowiedź. Spróbuj ponownie albo wróć do materiału.";
  document.getElementById("retryLessonQuiz").style.display=ok?"none":"inline-block";
- if(ok&&!currentQuizAwarded){state.points+=5;currentQuizAwarded=true;save()}
+ if(ok){
+  if(!currentQuizAwarded[currentQuizIndex]){state.points+=5;currentQuizAwarded[currentQuizIndex]=true;save()}
+  if(currentQuizIndex<currentQuizQuestions.length-1){document.getElementById("nextLessonQuestion").style.display="inline-block"}
+  else{document.getElementById("finishLesson").disabled=false}
+ }
 }
 function finishLesson(id){if(!state.done.includes(id)){state.done.push(id);state.points+=20;let today=new Date().toISOString().slice(0,10);if(state.lastDay!==today){state.streak=state.lastDay===new Date(Date.now()-86400000).toISOString().slice(0,10)?state.streak+1:1;state.lastDay=today}}save();renderCourses();showView("home")}
 function resetProgress(){if(confirm("Czy na pewno wyzerować zapisane postępy?")){state={points:0,done:[],streak:0,lastDay:""};save();renderCourses()}}
