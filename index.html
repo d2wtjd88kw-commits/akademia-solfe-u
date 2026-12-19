@@ -103,7 +103,16 @@ function setupLessonQuiz(id){
  document.getElementById("finishLesson").disabled=true;
  document.getElementById("retryLessonQuiz").style.display="none";
  const opts=[q[1],q[2],q[3]].sort(()=>Math.random()-.5);
- document.getElementById("lessonChoices").innerHTML=opts.map(o=>'<button class="choice" onclick="lessonAnswer(this,\\''+o+'\\',\\''+q[1]+'\\')">'+o+'</button>').join("");
+ const choices=document.getElementById("lessonChoices");
+ choices.innerHTML="";
+ opts.forEach(o=>{
+  const button=document.createElement("button");
+  button.type="button";
+  button.className="choice";
+  button.textContent=o;
+  button.addEventListener("click",()=>lessonAnswer(button,o,q[1]));
+  choices.appendChild(button);
+ });
 }
 let currentLesson="";
 let currentQuizAwarded=false;
