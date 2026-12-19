@@ -137,10 +137,22 @@ h1,h2,h3{color:#493353}h1,h2{letter-spacing:.1px}.eyebrow{color:#765987}.muted{c
 .spirit-biblio{font-size:12px;margin-top:13px}
 @media(max-width:900px){.spirit-index{position:static}}
 @media(max-width:760px){.spirit-shell{grid-template-columns:1fr}.spirit-links{grid-template-columns:1fr}.spirit-index{position:static}}
+
+.liturgy-unified-intro{margin:0 0 18px;padding:4px 0 0}
+.liturgy-unified-intro h1{margin-bottom:8px}
+.liturgy-unified-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0 20px}
+.module-tab{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;background:linear-gradient(145deg,#fffdfa,#f4eef6);border:1px solid #dcd0e3;color:#493353;border-radius:13px;padding:15px 17px;font-weight:750;box-shadow:0 3px 12px #4933530a}
+.module-tab small{font-size:11px;font-weight:500;color:#807587}
+.module-tab.active{background:linear-gradient(135deg,#493353,#765a88);border-color:#493353;color:#fffaf6;box-shadow:0 5px 16px #4933532b}
+.module-tab.active small{color:#eadff0}
+.module-tab:hover:not(.active){border-color:#a58db5;background:#f1eaf4}
+.liturgy-subpanel[hidden]{display:none!important}
+#liturgyMassPanel>.liturgy-hero,#liturgySpiritPanel>.spirit-hero{margin-top:0}
+@media(max-width:560px){.liturgy-unified-tabs{grid-template-columns:1fr}.module-tab{padding:12px 14px}}
 </style></head>
 <body>
 <header><div class="top"><div class="brand">Studium<small>Słyszenie · czytanie · rozumienie muzyki</small></div><div class="stats"><div class="stat stat-points"><span class="stat-icon">✦</span><span class="stat-copy"><small>PUNKTY</small><b id="points">0</b></span></div><div class="stat stat-lessons"><span class="stat-icon">✓</span><span class="stat-copy"><small class="stat-label-long">UKOŃCZONE LEKCJE</small><small class="stat-label-short">LEKCJE</small><b id="done">0</b></span></div><div class="stat stat-streak"><span class="stat-icon">↗</span><span class="stat-copy"><small>SERIA DNI</small><b id="streak">0</b></span></div></div></div>
-<nav><button class="navbtn active" data-view="home">Moja nauka</button><button class="navbtn" data-view="curriculum">Teoria</button><button class="navbtn" data-view="notes">Czytanie nut</button><button class="navbtn" data-view="rhythm">Rytm</button><button class="navbtn" data-view="ear">Słuch</button><button class="navbtn" data-view="piano">Pianino</button><button class="navbtn" data-view="progress">Postępy</button><button class="navbtn" data-view="songs">Nauka utworów</button><button class="navbtn" data-view="liturgy">Liturgia</button><button class="navbtn" data-view="spirit">Duch liturgii</button></nav></header>
+<nav><button class="navbtn active" data-view="home">Moja nauka</button><button class="navbtn" data-view="curriculum">Teoria</button><button class="navbtn" data-view="notes">Czytanie nut</button><button class="navbtn" data-view="rhythm">Rytm</button><button class="navbtn" data-view="ear">Słuch</button><button class="navbtn" data-view="piano">Pianino</button><button class="navbtn" data-view="progress">Postępy</button><button class="navbtn" data-view="songs">Nauka utworów</button><button class="navbtn" data-view="liturgy">Liturgia</button></nav></header>
 <main>
 <section class="view active" id="home"><div class="welcome"><div class="panel"><div class="eyebrow">Twoja pracownia muzyczna</div><h1>Ucz się muzyki świadomie.</h1><p class="lead">Systematyczny kurs solfeżu dla dorosłych. Od alfabetu muzycznego i rytmu po czytanie a vista, słuch harmoniczny i dyktanda.</p><div class="progress"><span id="overall"></span></div><small class="muted" id="overallText">Rozpocznij pierwszą lekcję, aby zbudować swój plan nauki.</small></div><div class="panel"><div class="eyebrow">Zalecany plan</div><h3>20 minut dziennie</h3><p class="muted">10 min lekcji · 5 min ćwiczeń · 5 min powtórki.</p><button class="primary" onclick="openLesson('l1')">Kontynuuj naukę</button><div class="example">Wskazówka: najpierw czytaj nutę i nazwij ją, dopiero potem sprawdź dźwięk. Budujesz w ten sposób niezależne czytanie zapisu.</div></div></div>
 <div class="sectionhead"><div><div class="eyebrow">Ścieżka kształcenia</div><h2>Twoje etapy nauki</h2></div><span class="pill">Poziomy 0–4</span></div><div class="grid" id="homeCourses"></div>
@@ -172,6 +184,16 @@ h1,h2,h3{color:#493353}h1,h2{letter-spacing:.1px}.eyebrow{color:#765987}.muted{c
 <p class="muted" id="songStatus" aria-live="polite">Wybierz klawisz, aby zagrać dźwięk.</p>
 </div></section>
 <section class="view" id="liturgy">
+<div class="liturgy-unified-intro">
+ <div class="eyebrow">Jeden moduł · dwa uzupełniające się spojrzenia</div>
+ <h1>Studium liturgii</h1>
+ <p class="lead muted">Poznaj przebieg Mszy Świętej oraz teologię i duchowość liturgii. Wybierz ścieżkę, od której chcesz zacząć.</p>
+ <div class="liturgy-unified-tabs" role="group" aria-label="Część modułu liturgicznego">
+  <button type="button" class="module-tab active" id="tabMass" aria-pressed="true" onclick="switchLiturgyArea('mass')">Msza Święta <small>10 tematów · 30 pytań</small></button>
+  <button type="button" class="module-tab" id="tabSpirit" aria-pressed="false" onclick="switchLiturgyArea('spirit')">Duch liturgii <small>14 tematów · 42 pytania</small></button>
+ </div>
+</div>
+<div id="liturgyMassPanel" class="liturgy-subpanel">
 <div class="liturgy-hero panel"><div class="eyebrow">Studium liturgii rzymskiej</div><h1>Liturgia — Msza Święta</h1><p class="lead">Poznaj strukturę Eucharystii, znaczenie obrzędów, posługi liturgiczne oraz miejsce muzyki i śpiewu chóralnego. Kurs prowadzi od pierwszego śpiewu na wejście aż po rozesłanie.</p><div class="liturgy-overview"><div><strong>10</strong><span>tematów</span></div><div><strong>30</strong><span>pytań kontrolnych</span></div><div><strong id="liturgyDoneCount">0/10</strong><span>opanowanych tematów</span></div></div><div class="liturgy-progress"><span id="liturgyProgressBar"></span></div><p class="muted" id="liturgyProgressText">Rozpocznij od pierwszej lekcji.</p></div>
 <div class="liturgy-shell"><aside class="panel liturgy-index"><div class="eyebrow">Program nauki</div><h2>Tematy</h2><div id="liturgyLessonList"></div></aside><article class="panel liturgy-detail" id="liturgyLessonContent" aria-live="polite"><div class="eyebrow">Temat 1</div><h2>Msza Święta — jeden akt kultu</h2><p>Wybierz temat z listy, aby rozpocząć naukę.</p></article></div>
 <div class="panel liturgy-sources"><div class="eyebrow">Podstawa opracowania</div><h2>Dokumenty i lektury</h2><p class="muted">Treści są autorskim, skróconym opracowaniem edukacyjnym. Nie zastępują Mszału Rzymskiego, ksiąg liturgicznych ani aktualnych przepisów Kościoła.</p><div class="liturgy-source-links">
@@ -180,7 +202,8 @@ h1,h2,h3{color:#493353}h1,h2{letter-spacing:.1px}.eyebrow{color:#765987}.muted{c
 <a href="https://www.ordo.pallotyni.pl/index.php/dokumenty-o-liturgii/dokumenty-posoborowe/1711-instrukcja-redemptoris-sacramentum" target="_blank" rel="noopener">Instrukcja Redemptionis Sacramentum ↗</a>
 <a href="https://www.ordo.pallotyni.pl/index.php/dokumenty-o-liturgii/dokumenty-posoborowe/1709-instrukcja-kep-o-muzyce-koscielnej" target="_blank" rel="noopener">Instrukcja KEP o muzyce kościelnej ↗</a>
 <a href="https://ordo.pallotyni.pl/index.php/zrozumie-liturgi/eucharystia/44-liturgia-slowa" target="_blank" rel="noopener">Opracowanie: Liturgia Słowa ↗</a>
-</div></div></section><section class="view" id="spirit">
+</div></div></div>
+<div id="liturgySpiritPanel" class="liturgy-subpanel" hidden>
 <div class="spirit-hero panel">
  <div class="eyebrow">Przewodnik do lektury · Joseph Ratzinger</div>
  <h1>Duch liturgii</h1>
@@ -208,8 +231,8 @@ h1,h2,h3{color:#493353}h1,h2{letter-spacing:.1px}.eyebrow{color:#765987}.muted{c
  </div>
  <p class="muted spirit-biblio">Autor: Joseph Ratzinger / Benedykt XVI · polskie wydanie „Duch liturgii”: ISBN 978-83-7864-550-4.</p>
 </div>
-</section>
-<section class="view" id="progress"><div class="eyebrow">Twoje wyniki</div><h1>Postępy w nauce</h1><div class="progress-summary"><div class="panel progress-kpi"><div class="kpi-mark">✦ WYNIK</div><h2 id="pPoints">0</h2><p class="muted">Punkty zdobyte za ćwiczenia i lekcje.</p></div><div class="panel progress-kpi"><div class="kpi-mark">✓ NAUKA</div><h2 id="pDone">0</h2><p class="muted">Zaliczone jednostki programu.</p></div><div class="panel progress-kpi"><div class="kpi-mark">◷ REALIZACJA</div><h2 id="pPercent">0%</h2><p class="muted">Udział ukończonych lekcji.</p><div class="progress"><span id="progressBar"></span></div></div></div><div class="panel" style="margin-top:15px"><h3>Ukończone lekcje</h3><div id="completedList" class="lessonlist"></div><p class="muted">Dane zapisywane są lokalnie w tej przeglądarce na tym urządzeniu. Nie są jeszcze synchronizowane między urządzeniami ani kontami.</p><button class="secondary" onclick="resetProgress()">Wyzeruj postępy</button></div></section>
+</div>
+</section><section class="view" id="progress"><div class="eyebrow">Twoje wyniki</div><h1>Postępy w nauce</h1><div class="progress-summary"><div class="panel progress-kpi"><div class="kpi-mark">✦ WYNIK</div><h2 id="pPoints">0</h2><p class="muted">Punkty zdobyte za ćwiczenia i lekcje.</p></div><div class="panel progress-kpi"><div class="kpi-mark">✓ NAUKA</div><h2 id="pDone">0</h2><p class="muted">Zaliczone jednostki programu.</p></div><div class="panel progress-kpi"><div class="kpi-mark">◷ REALIZACJA</div><h2 id="pPercent">0%</h2><p class="muted">Udział ukończonych lekcji.</p><div class="progress"><span id="progressBar"></span></div></div></div><div class="panel" style="margin-top:15px"><h3>Ukończone lekcje</h3><div id="completedList" class="lessonlist"></div><p class="muted">Dane zapisywane są lokalnie w tej przeglądarce na tym urządzeniu. Nie są jeszcze synchronizowane między urządzeniami ani kontami.</p><button class="secondary" onclick="resetProgress()">Wyzeruj postępy</button></div></section>
 </main><footer>Studium · Autorski program edukacyjny · Wersja 2.0</footer>
 <script>
 const courses=[
@@ -548,5 +571,21 @@ function answerSpiritQuestion(qi,oi){
 }
 function initSpirit(){renderSpiritOverview();renderSpiritLesson(spiritCurrentIndex)}
 
-drawStaff();newNoteQuestion();newEarQuestion();buildPiano();renderCourses();updateStats();initLiturgy();initSpirit();try{const lastView=localStorage.getItem("akademiaSolfezuActiveView");if(lastView&&document.getElementById(lastView)){if(lastView==="lesson"){const lastLesson=localStorage.getItem("akademiaSolfezuActiveLesson");if(lastLesson&&lessons[lastLesson])openLesson(lastLesson);else showView("home")}else showView(lastView)}}catch(e){}
+
+function switchLiturgyArea(area){
+ const isSpirit=area==="spirit";
+ const mass=document.getElementById("liturgyMassPanel"),spirit=document.getElementById("liturgySpiritPanel");
+ const tabMass=document.getElementById("tabMass"),tabSpirit=document.getElementById("tabSpirit");
+ if(!mass||!spirit||!tabMass||!tabSpirit)return;
+ mass.hidden=isSpirit;spirit.hidden=!isSpirit;
+ tabMass.classList.toggle("active",!isSpirit);tabSpirit.classList.toggle("active",isSpirit);
+ tabMass.setAttribute("aria-pressed",String(!isSpirit));tabSpirit.setAttribute("aria-pressed",String(isSpirit));
+ try{localStorage.setItem("studiumLiturgyArea",isSpirit?"spirit":"mass")}catch(e){}
+}
+function initLiturgyArea(){
+ let area="mass";try{area=localStorage.getItem("studiumLiturgyArea")||"mass"}catch(e){}
+ switchLiturgyArea(area==="spirit"?"spirit":"mass");
+}
+
+drawStaff();newNoteQuestion();newEarQuestion();buildPiano();renderCourses();updateStats();initLiturgy();initSpirit();initLiturgyArea();try{const lastView=localStorage.getItem("akademiaSolfezuActiveView");if(lastView==="spirit"){showView("liturgy");switchLiturgyArea("spirit")}else if(lastView&&document.getElementById(lastView)){if(lastView==="lesson"){const lastLesson=localStorage.getItem("akademiaSolfezuActiveLesson");if(lastLesson&&lessons[lastLesson])openLesson(lastLesson);else showView("home")}else showView(lastView)}}catch(e){}
 </script></body></html>
