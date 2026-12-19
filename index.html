@@ -313,13 +313,20 @@ function buildSongKeyboard(){
   html+='</div>';
  }
  html+='</div>';el.innerHTML=html;
- const inner=el.querySelector(".song-keyboard-inner");let whiteIndex=0;
- songKeys.filter(k=>k.m<84).forEach(k=>{
-  if(k.black){
-   const btn=document.createElement("button");btn.type="button";btn.className="song-black";btn.dataset.midi=String(k.m);
-   btn.textContent=k.n;btn.setAttribute("aria-label",k.n);btn.style.left='calc('+((whiteIndex*38)-12)+'px)';
-   btn.onclick=()=>playSongKey(k);inner.appendChild(btn);
-  }else whiteIndex++;
+ // Każda czarna nuta jest pozycjonowana względem własnej oktawy.
+ // Dzięki temu pozostaje nad właściwą przerwą także wtedy, gdy cała klawiatura jest wyśrodkowana.
+ const octaves=el.querySelectorAll(".song-octave");
+ octaves.forEach((octave,octaveIndex)=>{
+  let whiteIndex=0;
+  const firstMidi=60+octaveIndex*12;
+  songKeys.filter(k=>k.m>=firstMidi&&k.m<firstMidi+12).forEach(k=>{
+   if(k.black){
+    const btn=document.createElement("button");btn.type="button";btn.className="song-black";btn.dataset.midi=String(k.m);
+    btn.textContent=k.n;btn.setAttribute("aria-label",k.n);
+    btn.style.left=(whiteIndex*38-12)+"px";
+    btn.onclick=()=>playSongKey(k);octave.appendChild(btn);
+   }else whiteIndex++;
+  });
  });
  el.querySelectorAll(".song-white").forEach(btn=>btn.onclick=()=>playSongKey(songKeys.find(k=>k.m===Number(btn.dataset.midi))));
 }
