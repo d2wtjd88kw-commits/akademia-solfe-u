@@ -372,7 +372,7 @@ function lessonAnswer(btn,a,correct){
 }
 function finishLesson(id){if(!state.done.includes(id)){state.done.push(id);state.points+=20;let today=new Date().toISOString().slice(0,10);if(state.lastDay!==today){state.streak=state.lastDay===new Date(Date.now()-86400000).toISOString().slice(0,10)?state.streak+1:1;state.lastDay=today}}save();renderCourses();showView("home")}
 function resetProgress(){if(confirm("Czy na pewno wyzerować zapisane postępy?")){state={points:0,done:[],streak:0,lastDay:""};save();renderCourses()}}
-function drawStaff(){let g=document.getElementById("staffLines");for(let i=0;i<5;i++){let y=48+i*18;g.innerHTML+='<line x1="85" y1="'+y+'" x2="470" y2="'+y+'"/>'}}
+function drawStaff(){let g=document.getElementById("staffLines");g.innerHTML="";for(let i=0;i<5;i++){let y=48+i*18;g.innerHTML+='<line x1="10" y1="'+y+'" x2="470" y2="'+y+'"/>'}}
 const noteNames=["C4","D4","E4","F4","G4","A4","H4","C5","D5","E5","F5"];
 let noteCorrect="";
 function newNoteQuestion(){let idx=Math.floor(Math.random()*noteNames.length);noteCorrect=noteNames[idx];let y=138-idx*9;document.getElementById("quizNote").setAttribute("cy",y);document.getElementById("notePrompt").textContent="Jaka to nuta?";document.getElementById("noteFeedback").textContent="";let opts=[noteCorrect];while(opts.length<4){let n=noteNames[Math.floor(Math.random()*noteNames.length)];if(!opts.includes(n))opts.push(n)}opts.sort(()=>Math.random()-.5);document.getElementById("noteChoices").innerHTML=opts.map(n=>'<button class="choice" onclick="answerNote(this,\''+n+'\')">'+n+'</button>').join("")}
@@ -394,7 +394,7 @@ function newEarQuestion(){
  const next=document.getElementById("intervalNextStage");next.disabled=intervalStage===intervalStages.length-1;next.textContent=intervalStage===0?"Przejdź do kwarty i kwinty":intervalStage===1?"Przejdź do sekst i septym":"Ostatni etap";
  const rangeLabel=document.getElementById("intervalRange");if(rangeLabel)rangeLabel.textContent=earClef==="treble"?"C4 · klucz wiolinowy":"C3 · klucz basowy";document.getElementById("earFeedback").textContent="";
  const baseStep0=earClef==="treble"?28:33;const baseDegree=Math.floor(Math.random()*5);const scaleSemitones=[0,2,4,5,7];earBaseMidi=(earClef==="treble"?60:48)+scaleSemitones[baseDegree];const baseStep=baseStep0+baseDegree,topStep=baseStep+earCorrect.steps,y1=staffY(baseStep),y2=staffY(topStep);
- let lines="";for(let i=0;i<5;i++){let yy=70+i*20;lines+='<line x1="75" y1="'+yy+'" x2="385" y2="'+yy+'" stroke="#64748b" stroke-width="1.5"/>'}
+ let lines="";for(let i=0;i<5;i++){let yy=70+i*20;lines+='<line x1="8" y1="'+yy+'" x2="385" y2="'+yy+'" stroke="#64748b" stroke-width="1.5"/>'}
  function ledger(y,cx){let z="";for(let yy=170;yy<=y;yy+=20)z+='<line x1="'+(cx-17)+'" y1="'+yy+'" x2="'+(cx+17)+'" y2="'+yy+'" stroke="#64748b" stroke-width="1.3"/>';return z}
  const glyph=earClef==="treble"?"𝄞":"𝄢",glyphY=earClef==="treble"?153:143;
  const accidental=earCorrect.acc?'<text x="270" y="'+(y2+8)+'" font-size="27" fill="#172554">'+earCorrect.acc+'</text>':"";
