@@ -18,67 +18,91 @@ button,select,input{font:inherit}button{cursor:pointer}.primary{background:var(-
 .view{display:none}.view.active{display:block}.lessonbody{max-width:850px;margin:auto}.lessonbody .panel{margin:15px 0}.example{background:#f4f6fb;border-left:3px solid var(--gold);padding:14px 16px;border-radius:8px;margin:14px 0}.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:15px 0}.choice{background:white;border:1px solid var(--line);border-radius:10px;padding:13px;text-align:left}.choice:hover{border-color:var(--blue);background:#f6f8fd}.choice.correct{border-color:var(--green);background:#eaf6f0}.choice.wrong{border-color:#b44;background:#fff0f0}.feedback{min-height:28px;font-weight:650;margin:10px 0}.staff{width:100%;max-width:650px;height:auto;display:block;margin:10px auto;background:#fff}.staff line{stroke:#354052;stroke-width:1.5}.staff text{fill:#17243a;font:17px Georgia}.note{fill:#17243a}.keyrow{display:flex;position:relative;justify-content:flex-start;gap:0;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;width:100%;padding:8px 4px 14px;min-height:190px;overscroll-behavior-x:contain}.piano-octave{display:flex;position:relative;flex:0 0 auto;height:166px}.key{position:relative;flex:0 0 38px;width:38px;height:166px;border:1px solid #aeb6c4;border-radius:0 0 5px 5px;background:linear-gradient(90deg,#f5f5f5,#fff 18%,#fff 82%,#e9e9e9);box-shadow:0 3px 4px #0002;color:#253044;display:flex;align-items:flex-end;justify-content:center;padding:0 0 9px;font-size:11px;z-index:1}.key.black{position:absolute;top:0;width:24px;height:102px;background:linear-gradient(90deg,#111,#343a46 45%,#111);color:#fff;z-index:3;border:1px solid #080b10;border-radius:0 0 4px 4px;box-shadow:0 4px 5px #0005;padding:0 0 7px;font-size:9px}.key:active,.key.selected{background:#dce6fa}.key.black:active,.key.black.selected{background:#4b6090}.keyrow::-webkit-scrollbar,.song-keyboard::-webkit-scrollbar{height:8px}.keyrow::-webkit-scrollbar-thumb,.song-keyboard::-webkit-scrollbar-thumb{background:#b8c2d2;border-radius:8px}.field{padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:white}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.pill{font-size:12px;border-radius:30px;background:#eef2fa;padding:5px 9px;color:#3459a8}.empty{padding:24px;text-align:center;color:var(--muted)}footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
 @media(max-width:900px){nav{grid-template-columns:repeat(4,minmax(0,1fr))}}\n@media(max-width:760px){header{padding:20px 14px 16px}.welcome{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.two{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}.stats{width:100%;max-width:none;min-width:0;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.stat{min-width:0;justify-content:center;flex-direction:column;gap:4px;padding:8px 3px;text-align:center}.stat-icon{display:none}.stat-copy{align-items:center;width:100%;min-width:0}.stat-copy small{font-size:7px;letter-spacing:.2px;line-height:1.1;white-space:normal;overflow-wrap:anywhere;text-align:center}.stat-copy b{font-size:16px;line-height:1;margin-top:3px}.stat{padding:6px 2px;gap:3px;border-radius:10px}.stats{gap:5px}.brand{font-size:clamp(22px,6vw,27px)}.brand small{font-size:10px;letter-spacing:1.2px}.progress-summary{grid-template-columns:1fr}nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding-top:16px}.navbtn{padding:10px 7px;font-size:12px;min-height:42px}.lesson{align-items:flex-start;flex-direction:column}main{padding-left:13px;padding-right:13px}.panel,.card{padding:17px}}
 .rhythm-note-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-top:16px}.rhythm-note-card{min-width:0;padding:13px 10px 12px;text-align:center;border:1px solid #e4e8f0;border-radius:15px;background:linear-gradient(155deg,#fff 0%,#f8faff 100%);box-shadow:0 5px 16px #23395b0b}.rhythm-art{display:flex;align-items:center;justify-content:center;min-height:100px;margin-bottom:8px;border-radius:11px;background:radial-gradient(ellipse at center,#f0f4fc 0%,#f8faff 68%,#fff 100%)}.rhythm-art svg{display:block;width:100%;max-width:180px;height:96px}.staff-lines{fill:none;stroke:#9aa8bd;stroke-width:1.15;stroke-linecap:round}.note-open{fill:#fff;stroke:#17243a;stroke-width:3.4}.note-filled{fill:#17243a;stroke:#17243a;stroke-width:1.5}.note-stem{fill:none;stroke:#17243a;stroke-width:3.2;stroke-linecap:round}.note-flag{fill:#17243a;stroke:#17243a;stroke-width:1;stroke-linejoin:round}.note-dot{fill:#17243a}.rhythm-note-card b{display:block;font-size:14px;color:var(--ink)}.rhythm-note-card p{font-size:12px;margin:5px 0 0}@media(max-width:560px){.rhythm-note-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.rhythm-note-card{padding:9px 6px}.rhythm-art{min-height:82px}.rhythm-art svg{height:80px}}.song-pdf-frame{width:100%;height:min(78vh,820px);min-height:440px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#f4f6fa}.song-pdf-frame iframe{width:100%;height:100%;border:0}.song-keyboard{display:block;position:relative;overflow-x:auto;overflow-y:hidden;width:100%;height:180px;margin:12px auto 18px;padding:8px 4px 14px;overscroll-behavior-x:contain}.song-keyboard-inner{position:relative;display:flex;flex-wrap:nowrap;justify-content:center;width:max(100%,532px);min-width:532px;height:166px;margin:0 auto}.song-octave{display:flex;position:relative;flex:0 0 auto;height:166px}.song-white{position:relative;flex:0 0 38px;width:38px;height:166px;background:linear-gradient(90deg,#f5f5f5,#fff 18%,#fff 82%,#e9e9e9);border:1px solid #aeb6c4;border-radius:0 0 5px 5px;box-shadow:0 3px 4px #0002;color:var(--ink);display:flex;align-items:flex-end;justify-content:center;padding:0 0 9px;font-size:11px;z-index:1}.song-white:active,.song-white.selected{background:#dce6fa}.song-black{position:absolute;top:8px;z-index:3;width:24px;height:102px;background:linear-gradient(90deg,#111,#343a46 45%,#111);border:1px solid #080b10;border-radius:0 0 4px 4px;color:white;box-shadow:0 4px 5px #0005;font-size:9px;padding:0 0 7px}.song-black:active,.song-black.selected{background:#4b6090}.stat-label-short{display:none}@media(max-width:760px){.stat-label-long{display:none}.stat-label-short{display:block}}</style><style id="studium-burgundy-theme">
-:root{--ink:#35101f;--muted:#765d65;--paper:#f6eef1;--card:#fffaf8;--line:#e6d3d9;--blue:#872b4a;--gold:#bd965e;--green:#47755d;--wine:#4b1028;--wine-deep:#350a1d;--wine-mid:#782b47;--wine-light:#a94c6b;--rose:#f4e4e9;--parchment:#fbf5f2}
-html{background:#f6eef1}
-body{background:linear-gradient(180deg,#f6edf0 0%,#fbf7f5 48%,#f3e7ec 100%);color:var(--ink)}
-header{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 85% 0%,#a14b6840 0%,transparent 42%),linear-gradient(118deg,#350a1d 0%,#56152f 52%,#792c49 100%);border-bottom:3px solid #bd965e;box-shadow:0 8px 26px #3a0d221f}
-header:after{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;opacity:.16;background:repeating-linear-gradient(135deg,transparent 0 17px,#e6c6d0 18px,transparent 19px 36px)}
-.brand{color:#fff7f3;text-shadow:0 2px 8px #1c0610}.brand small{color:#e8cbd3}
-.stats .stat{background:#fffaf812;border-color:#f5dfe533}.stat-icon{background:#fffaf81c;color:#e5c28c}.stat-lessons .stat-icon{color:#e5c28c}.stat-streak .stat-icon{color:#e9a1b4}
+:root{
+ --ink:#382b40;--muted:#756b7d;--paper:#f5f0f6;--card:#fffdfb;--line:#e4dbe8;
+ --blue:#6c4b7f;--gold:#bd9a62;--green:#55755f;
+ --wine:#493353;--wine-deep:#30213b;--wine-mid:#765a88;--wine-light:#a58db5;
+ --rose:#eee5f2;--parchment:#fbf7f1;
+}
+html{background:#f5f0f6}
+body{background:linear-gradient(180deg,#f3edf6 0%,#fbf8f3 50%,#f1eaf4 100%);color:var(--ink)}
+header{
+ position:relative;isolation:isolate;overflow:hidden;
+ background:radial-gradient(ellipse at 83% 0%,#b49bc62c 0%,transparent 42%),linear-gradient(118deg,#30213b 0%,#493353 53%,#71577f 100%);
+ border-bottom:3px solid #bd9a62;box-shadow:0 8px 26px #30213b22;
+}
+header:after{
+ content:"";position:absolute;z-index:0;pointer-events:none;opacity:.47;
+ top:12px;right:27%;width:132px;height:132px;border-radius:50%;
+ background:
+  radial-gradient(circle at 50% 50%,transparent 0 43px,#78907780 44px 49px,transparent 50px),
+  radial-gradient(circle at 50% 8%,#e4c994 0 4px,transparent 5px),
+  radial-gradient(circle at 92% 50%,#e4c994 0 4px,transparent 5px),
+  radial-gradient(circle at 50% 92%,#e4c994 0 4px,transparent 5px),
+  radial-gradient(circle at 8% 50%,#e4c994 0 4px,transparent 5px),
+  radial-gradient(ellipse at 29% 27%,#829477a0 0 8px,transparent 9px),
+  radial-gradient(ellipse at 71% 27%,#829477a0 0 8px,transparent 9px),
+  radial-gradient(ellipse at 29% 73%,#829477a0 0 8px,transparent 9px),
+  radial-gradient(ellipse at 71% 73%,#829477a0 0 8px,transparent 9px);
+}
+.top,nav{position:relative;z-index:1}
+.brand{color:#fffaf6;text-shadow:0 2px 8px #1c1022}.brand small{color:#e4d7e9}
+.stats .stat{background:#fffaf812;border-color:#f5eafa40}
+.stat-icon{background:#fffaf81c;color:#ead19d}.stat-lessons .stat-icon{color:#c9d8bd}.stat-streak .stat-icon{color:#e9c2ad}
 nav{grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
-.navbtn{background:#fffaf811;border-color:#f5dfe54a;color:#fff4f2;border-radius:10px;box-shadow:inset 0 1px #ffffff12}
-.navbtn.active{background:linear-gradient(180deg,#fffaf7,#f4e4e8);color:#4b1028;border-color:#d6b27f;box-shadow:0 3px 12px #20051244}
-.navbtn:hover{background:#fff4f0;color:#4b1028;border-color:#d6b27f}
-.navbtn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #d6b27f;outline-offset:3px}
+.navbtn{background:#fffaf811;border-color:#f5eafa50;color:#fff8f4;border-radius:10px;box-shadow:inset 0 1px #ffffff12}
+.navbtn.active{background:linear-gradient(180deg,#fffdfa,#eee5f2);color:#493353;border-color:#d6bd91;box-shadow:0 3px 12px #1b122244}
+.navbtn:hover{background:#fff9f5;color:#493353;border-color:#d6bd91}
+.navbtn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #d5bd8c;outline-offset:3px}
 main{max-width:1220px}
-.panel,.card{background:linear-gradient(145deg,#fffdfb 0%,#fff8f8 100%);border-color:#e4cfd6;box-shadow:0 7px 24px #4b10280d,0 1px 2px #4b10280b}
-h1,h2,h3{color:#4b1028}h1,h2{letter-spacing:.1px}.eyebrow{color:#842b4c}.muted{color:#765d65}header .muted{color:#e8d1d7}
-.sectionhead{border-bottom:1px solid #e8d7dc;padding-bottom:8px}
-.progress{background:#f0e2e7}.progress span{background:linear-gradient(90deg,#641832 0%,#a74465 70%,#d19b77 100%)}
-.primary{background:linear-gradient(135deg,#681a38,#912f52);color:#fffaf7;border:1px solid #61152f;box-shadow:0 3px 9px #64183225}
-.primary:hover{background:linear-gradient(135deg,#4c1028,#762443)}
-.secondary{background:#fff9f7;border:1px solid #cfaeb8;color:#591831}.secondary:hover{background:#f7e9ed;border-color:#a95c76}
-.course .num{color:#a87943}.course:hover{border-color:#b87b91;box-shadow:0 9px 24px #4b10281a}
-.tag,.pill{background:#f4e5e9;color:#762443;border:1px solid #ead2da;box-shadow:inset 0 1px #fff}
-.lesson{background:#fffdfb;border-color:#e5d1d8}.lesson:hover{border-color:#c28da0;background:#fff8f8}
-.example{background:#f8edf0;border-left-color:#bd965e;color:#512033}
-.choice{background:#fffdfb;border-color:#e5d1d8;color:#421626}.choice:hover{border-color:#9b4562;background:#fbf0f3}
-.choice.correct{border-color:#47755d;background:#edf5ef}.choice.wrong{border-color:#a33e57;background:#faecef}
-.field{background:#fffdfb;border-color:#d9bdc7;color:#421626}.completed-row{background:#fffaf8;border-color:#e5d1d8}.empty,footer{color:#765d65}
-.rhythm-note-card{border-color:#e6d3d9;background:linear-gradient(155deg,#fffdfb,#f8edf0)}
-.rhythm-art{background:radial-gradient(ellipse at center,#f0e0e6 0%,#fbf5f2 72%,#fff 100%)}
-.staff line{stroke:#87566a}.staff text{fill:#4b1028}.note{fill:#4b1028}.staff-lines{stroke:#a77b8b}.note-open{stroke:#4b1028}.note-filled,.note-stem,.note-flag,.note-dot{fill:#4b1028;stroke:#4b1028}
-#staffLines line{stroke:#87566a}#quizNote{fill:#4b1028}#beat{color:#872b4a!important}
-#intervalStaff svg line{stroke:#87566a!important}#intervalStaff svg ellipse{fill:#4b1028!important}#intervalStaff svg text{fill:#842b4c!important}
-.key:not(.black),.song-white{background:linear-gradient(90deg,#f6eee9,#fffdfa 20%,#fffdfa 78%,#e9dfe0);border-color:#bcaab0;color:#4b1028}
-.key.black,.song-black{background:linear-gradient(90deg,#2c101d,#562238 50%,#250b17);border-color:#210811}
-.key:active,.key.selected,.song-white:active,.song-white.selected{background:#e8c7d2}.key.black:active,.key.black.selected,.song-black:active,.song-black.selected{background:#98445f}
-.keyrow::-webkit-scrollbar-thumb,.song-keyboard::-webkit-scrollbar-thumb{background:#b88a9a}
-.song-pdf-frame{background:#f6eef1;border-color:#e6d3d9}.rhythm-note-card b{color:#4b1028}
-#liturgy .liturgy-hero{background:radial-gradient(ellipse at 92% 0%,#ad5c7624 0%,transparent 45%),linear-gradient(140deg,#fffaf7,#f7e9ed);border-top:4px solid #8a2c4b}
-.liturgy-overview>div{background:#f6e8ed;border:1px solid #e8cfd8}.liturgy-overview strong{color:#6f1d3a}
-.liturgy-progress{background:#ead9df}.liturgy-progress span{background:linear-gradient(90deg,#57132f,#a33e61,#d1a16e)}
+.panel,.card{background:linear-gradient(145deg,#fffdfb 0%,#fffaf7 100%);border-color:#e4dbe8;box-shadow:0 7px 24px #4933530d,0 1px 2px #4933530b}
+h1,h2,h3{color:#493353}h1,h2{letter-spacing:.1px}.eyebrow{color:#765987}.muted{color:#756b7d}header .muted{color:#e4d7e9}
+.sectionhead{border-bottom:1px solid #e6dce9;padding-bottom:8px}
+.progress{background:#ebe3ef}.progress span{background:linear-gradient(90deg,#4e365d 0%,#826494 70%,#c2a371 100%)}
+.primary{background:linear-gradient(135deg,#4a3459,#76588a);color:#fffaf7;border:1px solid #42304f;box-shadow:0 3px 9px #49335325}
+.primary:hover{background:linear-gradient(135deg,#382647,#634776)}
+.secondary{background:#fffaf7;border:1px solid #c9b9d1;color:#4f3a5b}.secondary:hover{background:#f1eaf4;border-color:#9c85aa}
+.course .num{color:#a27f4d}.course:hover{border-color:#b4a0c1;box-shadow:0 9px 24px #4933531a}
+.tag,.pill{background:#eee6f2;color:#634a75;border:1px solid #ded2e5;box-shadow:inset 0 1px #fff}
+.lesson{background:#fffdfb;border-color:#e5dce8}.lesson:hover{border-color:#b5a1c0;background:#fff9fb}
+.example{background:#f2ecf4;border-left-color:#bd9a62;color:#493a50}
+.choice{background:#fffdfb;border-color:#e4dbe8;color:#403448}.choice:hover{border-color:#927ca1;background:#f7f2f8}
+.choice.correct{border-color:#55755f;background:#edf4ee}.choice.wrong{border-color:#a85c69;background:#faeef0}
+.field{background:#fffdfb;border-color:#d9cddd;color:#403448}.completed-row{background:#fffaf8;border-color:#e4dbe8}.empty,footer{color:#756b7d}
+.rhythm-note-card{border-color:#e4dbe8;background:linear-gradient(155deg,#fffdfb,#f2ecf4)}
+.rhythm-art{background:radial-gradient(ellipse at center,#ece4f0 0%,#faf6f3 72%,#fff 100%)}
+.staff line{stroke:#786783}.staff text{fill:#493353}.note{fill:#493353}.staff-lines{stroke:#a79ab0}.note-open{stroke:#493353}.note-filled,.note-stem,.note-flag,.note-dot{fill:#493353;stroke:#493353}
+#staffLines line{stroke:#786783}#quizNote{fill:#493353}#beat{color:#6c4b7f!important}
+#intervalStaff svg line{stroke:#786783!important}#intervalStaff svg ellipse{fill:#493353!important}#intervalStaff svg text{fill:#765987!important}
+.key:not(.black),.song-white{background:linear-gradient(90deg,#f3eef0,#fffdfa 20%,#fffdfa 78%,#e7e0e9);border-color:#b9afb9;color:#493353}
+.key.black,.song-black{background:linear-gradient(90deg,#241a2c,#44334f 50%,#201627);border-color:#1d1424}
+.key:active,.key.selected,.song-white:active,.song-white.selected{background:#ddd0e7}.key.black:active,.key.black.selected,.song-black:active,.song-black.selected{background:#80648f}
+.keyrow::-webkit-scrollbar-thumb,.song-keyboard::-webkit-scrollbar-thumb{background:#ab9bb6}
+.song-pdf-frame{background:#f5f0f6;border-color:#e4dbe8}.rhythm-note-card b{color:#493353}
+#liturgy .liturgy-hero{background:radial-gradient(ellipse at 92% 0%,#a58db525 0%,transparent 45%),linear-gradient(140deg,#fffaf7,#f1eaf4);border-top:4px solid #765987}
+.liturgy-overview>div{background:#eee6f2;border:1px solid #ded2e5}.liturgy-overview strong{color:#624a73}
+.liturgy-progress{background:#e8dfec}.liturgy-progress span{background:linear-gradient(90deg,#493353,#806493,#c5a873)}
 .liturgy-index{position:sticky;top:14px}.liturgy-index h2,.liturgy-detail h2,.liturgy-sources h2{margin-top:5px}
-.liturgy-nav-item{width:100%;display:flex;align-items:flex-start;gap:11px;text-align:left;background:#fffaf8;color:#4b1028;border:1px solid #ead9df;border-radius:11px;padding:11px;margin:7px 0}
-.liturgy-nav-item:hover{background:#f8edf0;border-color:#bf8b9d}.liturgy-nav-item.active{background:#f4e3e9;border-color:#8f3856;box-shadow:inset 3px 0 #7a2342}
-.liturgy-nav-number{font:18px Georgia;color:#ad8250;min-width:24px}.liturgy-nav-copy{display:grid;gap:2px}.liturgy-nav-copy small{color:#8a7079;font-size:11px}
-.liturgy-lesson-kicker{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;font-weight:800;color:#99516a}
+.liturgy-nav-item{width:100%;display:flex;align-items:flex-start;gap:11px;text-align:left;background:#fffaf8;color:#493353;border:1px solid #e4dbe8;border-radius:11px;padding:11px;margin:7px 0}
+.liturgy-nav-item:hover{background:#f2ecf5;border-color:#b4a0c1}.liturgy-nav-item.active{background:#eee5f2;border-color:#806493;box-shadow:inset 3px 0 #634a75}
+.liturgy-nav-number{font:18px Georgia;color:#ad8956;min-width:24px}.liturgy-nav-copy{display:grid;gap:2px}.liturgy-nav-copy small{color:#817487;font-size:11px}
+.liturgy-lesson-kicker{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;font-weight:800;color:#826b91}
 .liturgy-prose{line-height:1.72}.liturgy-prose h3{margin:20px 0 8px}.liturgy-prose p{margin:9px 0}.liturgy-prose ul,.liturgy-prose ol{padding-left:22px;margin:10px 0}.liturgy-prose li{margin:6px 0}
-.liturgy-callout{padding:14px 16px;margin:16px 0;border-left:3px solid #bd965e;border-radius:7px;background:#f8edf0;color:#512033}
-.liturgy-quiz{margin-top:22px;padding-top:18px;border-top:1px solid #ead9df}.liturgy-question{margin:15px 0;padding:14px;border:1px solid #ebdce1;border-radius:11px;background:#fffdfb}.liturgy-question h3{font-size:15px;margin-bottom:10px}
-.liturgy-answer{display:block;width:100%;text-align:left;background:#fffaf8;border:1px solid #e6d3d9;border-radius:8px;padding:9px 11px;margin:7px 0;color:#4b1028}
-.liturgy-answer:hover:not(:disabled){background:#f6e9ed;border-color:#b77e92}.liturgy-answer:disabled{opacity:1;cursor:default}
-.liturgy-answer.correct{background:#edf5ef;border-color:#72977d;color:#28583b}.liturgy-answer.wrong{background:#faecef;border-color:#b86b80;color:#7a1d3b}
-.liturgy-feedback{font-size:13px;font-weight:650;margin-top:8px;color:#6b263f}.liturgy-controls{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px}
+.liturgy-callout{padding:14px 16px;margin:16px 0;border-left:3px solid #bd9a62;border-radius:7px;background:#f2ecf4;color:#493a50}
+.liturgy-quiz{margin-top:22px;padding-top:18px;border-top:1px solid #e4dbe8}.liturgy-question{margin:15px 0;padding:14px;border:1px solid #e8dfeb;border-radius:11px;background:#fffdfb}.liturgy-question h3{font-size:15px;margin-bottom:10px}
+.liturgy-answer{display:block;width:100%;text-align:left;background:#fffaf8;border:1px solid #e4dbe8;border-radius:8px;padding:9px 11px;margin:7px 0;color:#493353}
+.liturgy-answer:hover:not(:disabled){background:#f1eaf4;border-color:#b4a0c1}.liturgy-answer:disabled{opacity:1;cursor:default}
+.liturgy-answer.correct{background:#edf4ee;border-color:#86a18b;color:#355640}.liturgy-answer.wrong{background:#faeef0;border-color:#c0838f;color:#7a3441}
+.liturgy-feedback{font-size:13px;font-weight:650;margin-top:8px;color:#60476e}.liturgy-controls{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px}
 .liturgy-overview{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 10px}.liturgy-overview>div{min-width:112px;display:grid;gap:2px;padding:10px 13px;border-radius:10px}
-.liturgy-overview strong{font:23px Georgia}.liturgy-overview span{font-size:11px;color:#806a72}
+.liturgy-overview strong{font:23px Georgia}.liturgy-overview span{font-size:11px;color:#807587}
 .liturgy-progress{height:8px;border-radius:20px;overflow:hidden;margin:12px 0}.liturgy-progress span{display:block;width:0;height:100%;transition:width .2s}
 .liturgy-shell{display:grid;grid-template-columns:minmax(230px,.34fr) minmax(0,.66fr);gap:16px;align-items:start;margin:18px 0}
 .liturgy-source-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:14px}
-.liturgy-source-links a{display:block;background:#fffaf8;border:1px solid #ead9df;border-radius:9px;padding:11px 13px;color:#762443;text-decoration:none;font-weight:650;font-size:13px}
-.liturgy-source-links a:hover{background:#f7e9ed;border-color:#bf8b9d;text-decoration:underline}
+.liturgy-source-links a{display:block;background:#fffaf8;border:1px solid #e4dbe8;border-radius:9px;padding:11px 13px;color:#634a75;text-decoration:none;font-weight:650;font-size:13px}
+.liturgy-source-links a:hover{background:#f1eaf4;border-color:#b4a0c1;text-decoration:underline}
 @media(max-width:900px){nav{grid-template-columns:repeat(4,minmax(0,1fr))}.liturgy-index{position:static}}
-@media(max-width:760px){nav{grid-template-columns:repeat(2,minmax(0,1fr))}.liturgy-shell{grid-template-columns:1fr}.liturgy-source-links{grid-template-columns:1fr}.liturgy-index{position:static}}
+@media(max-width:760px){nav{grid-template-columns:repeat(2,minmax(0,1fr))}.liturgy-shell{grid-template-columns:1fr}.liturgy-source-links{grid-template-columns:1fr}.liturgy-index{position:static}header:after{right:4%;opacity:.22;width:92px;height:92px}}
 </style></head>
 <body>
 <header><div class="top"><div class="brand">Studium<small>Słyszenie · czytanie · rozumienie muzyki</small></div><div class="stats"><div class="stat stat-points"><span class="stat-icon">✦</span><span class="stat-copy"><small>PUNKTY</small><b id="points">0</b></span></div><div class="stat stat-lessons"><span class="stat-icon">✓</span><span class="stat-copy"><small class="stat-label-long">UKOŃCZONE LEKCJE</small><small class="stat-label-short">LEKCJE</small><b id="done">0</b></span></div><div class="stat stat-streak"><span class="stat-icon">↗</span><span class="stat-copy"><small>SERIA DNI</small><b id="streak">0</b></span></div></div></div>
